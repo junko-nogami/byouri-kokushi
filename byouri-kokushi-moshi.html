@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国家試験対策 模試</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#f0f2f5;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 10px 40px;color:#1a1a1a}
+.slide{width:100%;max-width:820px;background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(0,0,0,.10);overflow:hidden}
+.hd{background:#24527a;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd .ch{font-size:11px;color:#c3d8ea;letter-spacing:.06em;margin-bottom:2px}
+.hd .tt{font-size:18px;font-weight:600;color:#fff}
+.hd .pg{font-size:12px;color:#c3d8ea;white-space:nowrap}
+.hd .home{background:none;border:1px solid #86a9c7;color:#fff;border-radius:6px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.bar{height:5px;background:#e5e7eb}.bar>i{display:block;height:100%;background:#24527a;transition:width .3s;width:0}
+.bd{padding:18px 20px 16px;min-height:300px}
+.ctrl{display:flex;align-items:center;gap:8px;padding:12px 20px;background:#f8f9fb;border-top:1px solid #e5e7eb;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:8px;border:1px solid #24527a;background:#24527a;color:#fff;font-size:14px;cursor:pointer;font-family:inherit;font-weight:600;margin-left:auto}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sub{background:#fff;color:#24527a;border-color:#cbd5df;margin-left:0}
+.btn.block{display:block;width:100%;margin:0 0 10px;padding:14px 18px;font-size:15px}
+.qnum{font-size:12px;font-weight:700;color:#24527a;margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mark{font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;background:rgba(36,82,122,.1);color:#24527a}
+.mark.ng{background:rgba(109,63,158,.12);color:#6d3f9e}
+.mark.two{background:rgba(190,24,93,.12);color:#be185d}
+.q .em2{color:#be185d}
+.mark.src{background:#f4efe1;color:#7a5c12}
+.mark.warn{background:#fff3cd;color:#8a4b00;border:1px solid #e6b94d}
+.credit{font-size:12px;color:#666;line-height:1.7;background:#f7f8fa;border-radius:8px;padding:8px 12px;margin:0 0 14px}
+.opt.sel{border-color:#24527a;background:#eef4f9}.opt.sel .mk{background:#24527a;border-color:#24527a;color:#fff}
+.q{font-size:16px;line-height:1.8;font-weight:600;margin-bottom:14px}
+.q .em{color:#6d3f9e}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{text-align:left;font-size:15px;line-height:1.6;color:#222;background:#f8f9fb;border:1.5px solid #e5e7eb;border-radius:9px;padding:12px 14px;cursor:pointer;font-family:inherit;display:flex;gap:10px;align-items:flex-start;width:100%}
+.opt .mk{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1.5px solid #c3c8d0;color:#666;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt.dis{cursor:default}
+.opt.dim{opacity:.55}
+.opt.correct{border-color:#1f9d6b;background:#e9f8f1}.opt.correct .mk{border-color:#1f9d6b;background:#1f9d6b;color:#fff}
+.opt.wrong{border-color:#d0483f;background:#fdeceb}.opt.wrong .mk{border-color:#d0483f;background:#d0483f;color:#fff}
+.vd{margin:14px 0 4px;font-weight:700;font-size:16px}.vd.ok{color:#1f9d6b}.vd.ng{color:#d0483f}
+.vd small{display:block;font-size:12.5px;font-weight:400;color:#666;margin-top:3px}
+.z{margin-top:10px;border-left:4px solid #8fb0cc;background:#f1f6fa;padding:10px 12px;font-size:14px;line-height:1.85;border-radius:0 8px 8px 0}
+.z b{color:#24527a}
+.meta{font-size:12px;color:#777;margin-top:8px}
+.center{text-align:center}
+.lead{font-size:14px;color:#555;line-height:1.8;margin-bottom:14px}
+.sec{font-size:13px;font-weight:700;color:#24527a;margin:18px 0 8px;letter-spacing:.05em}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{text-align:left;border:1.5px solid #e5e7eb;border-radius:11px;padding:13px 14px;cursor:pointer;background:#fff;font-family:inherit}
+.mode:active{background:#eef4f9}
+.mode .nm{font-size:15px;font-weight:700;color:#24527a;margin-bottom:3px}
+.mode .ds{font-size:12px;color:#666;line-height:1.6}
+.mode.wide{grid-column:1/-1}
+.mode.or .nm{color:#c2410c}
+.rule{border:1px solid #e3d9c2;background:#fdf9ee;border-radius:10px;padding:11px 14px;font-size:13.5px;line-height:1.85;color:#5b4a1c;margin-bottom:14px}
+.rule b{color:#8a5a00}
+.big{font-size:40px;font-weight:700;color:#24527a;margin:4px 0}
+.pass{display:inline-block;font-size:14px;font-weight:700;padding:5px 14px;border-radius:20px;margin:4px 0 10px}
+.pass.ok{background:#e9f8f1;color:#1f9d6b;border:1px solid #b6e6d1}
+.pass.ng{background:#fdeceb;color:#d0483f;border:1px solid #f2c4c0}
+.frow{display:grid;grid-template-columns:118px 1fr 58px;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #f0f0f0;font-size:13px}
+.frow .nm{font-weight:700}
+.frow .tr{height:12px;background:#eceef1;border-radius:6px;overflow:hidden}
+.frow .tr i{display:block;height:100%;border-radius:6px}
+.frow .v{text-align:right;color:#555;font-variant-numeric:tabular-nums}
+.frow.none{color:#aaa}
+.note{font-size:12px;color:#888;line-height:1.7;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1.5px solid #cbd5df;background:#fff;border-radius:20px;padding:7px 13px;font-size:13px;font-family:inherit;cursor:pointer;color:#333}
+.chip.on{background:#24527a;color:#fff;border-color:#24527a}
+.card{border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin-bottom:14px}
+.card.miss{border-color:#f2c4c0}
+.card .q{font-size:15px;margin-bottom:10px}
+.ro{padding:9px 10px;border-radius:8px;background:#f8f9fb;margin-bottom:6px;font-size:14px;line-height:1.7;border:1px solid transparent}
+.ro.c{background:#e9f8f1;border-color:#b6e6d1}
+.ro.w{background:#fdeceb;border-color:#f2c4c0}
+.ro .h{font-weight:700}.ro .e{display:block;color:#444;font-size:13.5px;margin-top:3px}
+.ro .tag{font-size:11.5px;font-weight:700;margin-left:6px}
+.ro .tag.ok{color:#1f9d6b}.ro .tag.ng{color:#d0483f}
+.trial{font-size:11px;color:#999;text-align:center;margin-top:14px}
+.opt .ex{display:none;font-size:13.5px;color:#444;margin-top:6px;line-height:1.75;font-weight:400}
+.opt .ex.on{display:block}
+.opt .ex:empty{display:none}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chb{text-align:left;border:1.5px solid #cbd5df;background:#f5f8fb;border-radius:9px;padding:10px 12px;font-size:14px;font-weight:700;color:#24527a;font-family:inherit;cursor:pointer;line-height:1.5}
+.chb small{display:block;font-size:11.5px;font-weight:400;color:#667}
+.chb:active{background:#24527a;color:#fff}
+.frow.tap{cursor:pointer}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 12px;cursor:pointer;user-select:none}
+.sw input{width:18px;height:18px}
+.reveal{display:none;margin-top:6px;border:1.5px solid #cbd5df;background:#fff;border-radius:8px;padding:7px 14px;font-size:13px;font-family:inherit;color:#24527a;font-weight:700;cursor:pointer}
+.hide .card:not(.open) .reveal{display:inline-block}
+.hide .card:not(.open) .ro.c{background:#f8f9fb;border-color:transparent}
+.hide .card:not(.open) .ro .e,.hide .card:not(.open) .ro .tag,.hide .card:not(.open) .z{display:none}
+.pgr{font-size:12.5px;color:#666;margin:0 0 10px}
+.chart{margin:6px 0 4px}
+.grow{font-size:14px;font-weight:700;color:#24527a;margin:2px 0 8px}
+.share{border:1.5px solid #e3d9c2;background:#fdf9ee;border-radius:11px;padding:13px 14px;margin-bottom:14px}
+.share .nm{font-size:15px;font-weight:700;color:#8a5a00;margin-bottom:4px}
+.share .ds{font-size:12.5px;color:#5b4a1c;line-height:1.7;margin-bottom:10px}
+.trow{display:flex;align-items:center;gap:8px;border:1px solid #e5e7eb;border-radius:9px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:14px}
+.trow b{color:#24527a}.trow small{color:#888;margin-left:auto;white-space:nowrap}
+.lnk{display:flex;gap:6px;margin:6px 0 12px}
+.lnk input{flex:1;min-width:0;font-size:12px;padding:9px;border:1px solid #cbd5df;border-radius:7px;font-family:inherit;color:#444}
+.ql{font-size:13.5px;line-height:1.7;padding:8px 2px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start}
+.ql .c{flex-shrink:0;font-size:11px;font-weight:700;color:#24527a;background:rgba(36,82,122,.1);border-radius:5px;padding:1px 6px;margin-top:2px;white-space:nowrap}
+.ql .t{flex:1;min-width:0;position:relative;cursor:pointer}
+.ql .qt:focus-visible{outline:2px solid #24527a;outline-offset:2px}
+.ql .op{display:none;margin:6px 0 2px;padding:6px 10px;background:#f6f9fc;border:1px solid #cbd5df;border-radius:8px;font-size:13px;line-height:1.7}
+.ql .op div{display:flex;gap:6px}.ql .op i{flex-shrink:0;width:1.2em;font-style:normal;color:#1f9d6b;font-weight:700}
+.ql .op .a{font-weight:700;color:#14694a}
+.ql.open .op{display:block}
+@media(hover:hover){.ql:hover{background:#fafcfe}.ql:not(.open):hover .op{display:block;position:absolute;left:0;right:0;top:100%;margin:2px 0 0;z-index:20;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.16)}.ql.up:not(.open):hover .op{top:auto;bottom:100%;margin:0 0 2px}}
+.ql button{flex-shrink:0;border:1px solid #cbd5df;background:#fff;border-radius:6px;font-size:12px;padding:4px 8px;font-family:inherit;color:#24527a;cursor:pointer}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.btns .btn{margin:0}
+.crow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.crow .nm{font-weight:700}.crow .nm small{font-weight:400;color:#888;margin-left:6px}
+.crow .st{display:flex;align-items:center;gap:4px}
+.crow .st button{width:34px;height:34px;border:1.5px solid #cbd5df;background:#fff;border-radius:8px;font-size:18px;font-weight:700;color:#24527a;font-family:inherit;cursor:pointer;line-height:1}
+.crow .st input{width:52px;height:34px;text-align:center;font-size:15px;font-weight:700;border:1.5px solid #cbd5df;border-radius:8px;font-family:inherit}
+.crow.on .nm{color:#24527a}.crow.on .st input{border-color:#24527a;background:#eef4f9}
+.flt{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:6px}
+.tot{font-size:15px;font-weight:700;color:#24527a}
+.paper{font-size:14px;line-height:1.75;color:#000}
+.paper h2{font-size:17px;margin-bottom:6px}
+.paper .pinfo{display:flex;justify-content:flex-end;gap:24px;font-size:13px;margin-bottom:8px}
+.paper .pins{font-size:13px;margin-bottom:10px}
+.paper table.ans{border-collapse:collapse;width:100%;margin-bottom:14px;table-layout:fixed}
+.paper table.ans td{border:1px solid #666;text-align:center;font-size:12px;padding:3px 0;height:24px}
+.paper table.ans tr.h td{background:#eee;font-weight:700;height:auto}
+.paper .pq{margin-bottom:12px;break-inside:avoid;page-break-inside:avoid}
+.paper .pqt{font-weight:700}
+.paper .pqt small{font-weight:400;color:#444}
+.paper .po{padding-left:1.2em}
+.paper .po.c{font-weight:700}
+.paper .pe{display:block;font-size:12.5px;font-weight:400;color:#222;padding-left:1.6em}
+.paper .px{font-size:13px;border-left:3px solid #999;padding-left:8px;margin-top:4px}
+@media print{
+ body{background:#fff;padding:0;display:block}
+ .hd,.bar,.ctrl,.noprint{display:none!important}
+ .slide{box-shadow:none;border-radius:0;max-width:none;overflow:visible}
+ .bd{padding:0}
+ .paper{font-size:10.5pt;line-height:1.6}
+ .paper .pe{font-size:9.5pt}.paper .px{font-size:9.5pt}
+ @page{size:A4;margin:14mm 13mm}
+}
+@media (max-width:420px){.menu{grid-template-columns:1fr}.frow{grid-template-columns:104px 1fr 52px}.chs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="hd"><div><div class="ch" id="hch"></div><div class="tt" id="htt"></div></div><div style="display:flex;gap:8px;align-items:center"><span class="pg" id="pg"></span><button class="home" id="hbtn" onclick="goHome()" style="display:none">メニュー</button></div></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="bd" id="bd"></div>
+  <div class="ctrl" id="ctrl"></div>
+</div>
+<script src="byouri-kokushi-questions.js"></script>
+<script>
+/* ===== 問題データは byouri-kokushi-questions.js（このファイルと同じフォルダに置く）=====
+   i: 問題ID（分野番号-連番。一度付けたら変えない） ／ c: 分野番号 ／ q: 問題文
+   o: [選択肢, その肢の説明]（先頭が正答） ／ x: 全体の解説 ／ t: 1＝2つ選べ（先頭2つが正答）
+   f: "g"＝誤りを選ぶ ／ g: 同じ論点のグループ（1回の出題で重ねない）
+   s: 出典（過去問は画面に表示。"オリジナル" は表示しない） ／ m: 元の問題のメモ（画面には出さない）
+   w: 注意マークの文（例「出題当時の統計」。問題文の外、出典の横に ⚠ を付けて表示） */
+
+/* ===== 科目ごとに変える場所（ほかの科目では、ここと questions.js だけを差し替える）===== */
+const CONF={
+  course:"病理学",                             // ヘッダーの小さい文字
+  title:"国家試験対策 模試",                   // ヘッダーの大きい文字・印刷の題名
+  key:"byouri_kokushi_moshi_v1",           // 記録の保存キー。科目ごとに必ず変える
+  pass:0.6,                                   // 合格ライン（0.6＝60%）
+  version:"2026-12-24 第1版",
+  credit:"問題は柔道整復師国家試験（厚生労働省）より。解説は作成者によるもの"
+};
+/* 分野：[番号（byouri-kokushi-questions.js の c）, 短い名前, 正式な名前]
+   全章を書いておく。問題が1問もない章は「準備中」と表示され、選べない。章を足すときは byouri-kokushi-questions.js だけ差し替えればよい */
+const CH_ALL=[
+ [1,"病理学とは","第1章 病理学とは"],
+ [2,"疾病の一般","第2章 疾病の一般"],
+ [3,"細胞傷害","第3章 細胞傷害（退行性病変、代謝障害）"],
+ [4,"循環障害","第4章 循環障害"],
+ [5,"進行性病変","第5章 進行性病変（病的増殖）と細胞・組織の適応"],
+ [6,"炎症","第6章 炎症"],
+ [7,"免疫・アレルギー","第7章 免疫異常、アレルギー"],
+ [8,"腫瘍","第8章 腫瘍"],
+ [9,"先天性異常","第9章 先天性異常"],
+ [10,"病因","第10章 病因"]
+];   // 付「運動器の病理」は過去問がないので書かない
+const CH=CH_ALL;
+const READY=CH.filter(c=>DATA.some(q=>q.c===c[0])).map(c=>c[0]);   // 問題がある章（ない章は「準備中」）
+const isReady=c=>READY.includes(c);
+const N_CHOICES=[10,20,"all"];   // 模試の問題数の選択肢（"all"＝範囲の全問）
+/* 本番形式（10問）：国家試験の問題番号ごとのテーマ（第28回以降の傾向）。
+   [問題番号, テーマ, 候補]。候補は「か」の数だけ並べ、その中から1つを抽選。
+   候補の書き方：章番号、または第8章の部位 "8u"（上肢）"8l"（下肢・体幹）"8h"（頭頸部）。r は questions.js の第8章の部位
+   4つめは、候補の章がすべて準備中のときの代わり。「2つ選べ」は出さない（17年で2問のみ） */
+const HONBAN=[];   /* 病理学では使わない。メニューのボタンも外してある */
+const RATIO_N=[13];   // 本番モードの問題数（国家試験の病理学は第28回以降、午前 問116〜128の13問）
+const MATOME_N=10;    // 10問バージョン（選び直しあり）の問題数
+/* 出題傾向の模試の配分：[[章,…], 割合]。割合は％でも問題数でもよい（合計に対する比で配る）。
+   1つの組に複数の章を書くと、その組の問題をまとめて抽選する（問題の多い章ほど出やすい）。
+   端数は抽選（例：20問で0.6問分なら、約6割の回で1問）。
+   null にすると、過去問（出典がオリジナル以外）の章ごとの数から計算する */
+const RATIO_ALLOC=[
+ [[1],19],[[2],12],[[3],58],[[4],69],[[5],34],[[6],42],[[7],57],[[8],95],[[9],45],[[10],50]
+];   // 数＝国試17回（221問）＋ジャパン模試20回（260問）の章ごとの出題数（病理学_出題傾向.pdf）
+const RATIO_SRC="出題傾向（国試17回・模試20回の481問から集計）";   // 開始画面に出す配分の出どころ
+/* ===== ここまで ===== */
+
+if(typeof document!=="undefined")document.title=CONF.title+"｜"+CONF.course;
+const CN=Object.fromEntries(CH.map(c=>[c[0],c[1]]));
+const FN=Object.fromEntries(CH.map(c=>[c[0],c[2]]));
+const PASS=CONF.pass,KEY=CONF.key,PCT=Math.round(PASS*100);
+const L=["ア","イ","ウ","エ"];
+const BYCH={};DATA.forEach((q,n)=>{q.n=n;(BYCH[q.c]=BYCH[q.c]||[]).push(q);});
+/* 2つ選べ：t=1 の問題は、DATA の選択肢 0 と 1 が正答 */
+const TWOCH={};DATA.forEach(q=>{if(q.t)(TWOCH[q.c]=TWOCH[q.c]||[]).push(q);});
+const isC=(q,d)=>d===0||(!!q.t&&d===1);
+const ansIdx=it=>it.ord.map((d,k)=>isC(it.q,d)?k:-1).filter(k=>k>=0);
+const srcOf=q=>(q.s&&q.s!=="オリジナル")?q.s:"";
+function marks(q){let m=`<span class="mark">${FN[q.c]}</span>`;if(srcOf(q))m+=`<span class="mark src">${srcOf(q)}</span>`;if(q.w)m+=`<span class="mark warn">⚠ ${q.w}</span>`;if(q.f&&q.f.includes("g"))m+=`<span class="mark ng">誤りを選ぶ</span>`;if(q.t)m+=`<span class="mark two">✌ 2つ選べ</span>`;return m;}
+
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(st){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ===== 模試の抽選：選んだ分野から同じ数ずつ。割り切れないときは、1問多い分野を抽選。
+   分野の問題が足りないときは、ほかの分野で補う。分野の順・教科書の順に並べる ===== */
+function examCounts(fs,N){
+  fs=CH.map(c=>c[0]).filter(c=>fs.includes(c)&&(BYCH[c]||[]).length);
+  const cap={},cnt={};fs.forEach(c=>{cap[c]=BYCH[c].length;cnt[c]=0;});
+  const total=fs.reduce((s,c)=>s+cap[c],0);
+  let left=(N==="all"||N>=total)?total:N,open=fs.slice();
+  while(left>0&&open.length){
+    const per=Math.floor(left/open.length);
+    if(per===0){shuffle(open).slice(0,left).forEach(c=>{cnt[c]++;});left=0;break;}
+    open.forEach(c=>{const add=Math.min(per,cap[c]-cnt[c]);cnt[c]+=add;left-=add;});
+    open=open.filter(c=>cnt[c]<cap[c]);
+  }
+  return cnt;
+}
+function drawExam(fs,N){
+  const cnt=examCounts(fs,N),list=[];
+  CH.forEach(c=>{if(cnt[c[0]])list.push(...pickPool(BYCH[c[0]],cnt[c[0]]));});
+  return list;
+}
+/* 出題1問ぶん：選択肢の並び(ord)をここで固定する。ord[k] は DATA の選択肢番号（0が正答） */
+function makeItem(q){return {q,ord:shuffle([0,1,2,3]),pick:-1,pk:[],sel:[],found:[],tries:0,ok:false,bad:[],done:false};}
+
+function pickFrom(c,n){
+  const used={},got=[];
+  for(const q of shuffle(BYCH[c]||[])){if(got.length>=n)break;if(q.g){if(used[q.g])continue;used[q.g]=1;}got.push(q);}
+  return got.sort((a,b)=>a.n-b.n);
+}
+const BYID={};DATA.forEach(q=>{BYID[q.i]=q;});
+
+/* ===== セット（25問の組）=====
+   どの問題を・どの選択肢順で出したかを「問題ID」と「並び順の記号」で表す。
+   リンク：?s=ID.ID.…&o=並び順25文字&t=セット名 ／ 先生用メニュー：?teacher */
+const PERMS=[];(function p(a,r){if(!r.length){PERMS.push(a);return;}r.forEach((x,i)=>p(a.concat(x),r.filter((_,j)=>j!==i)));})([],[0,1,2,3]);
+const B36="0123456789abcdefghijklmnopqrstuvwxyz";
+function encSet(items){return {ids:items.map(it=>it.q.i),o:items.map(it=>B36[PERMS.findIndex(p=>p.join()===it.ord.join())]).join("")};}
+function decSet(ids,o){const items=[];let lost=0;ids.forEach((id,k)=>{const q=BYID[id],p=PERMS[B36.indexOf((o||"")[k])];if(q)items.push({q,ord:(p||[0,1,2,3]).slice()});else lost++;});return {items,lost};}
+function fixedItem(q,ord){return {q,ord:ord.slice(),pick:-1,pk:[],sel:[],found:[],tries:0,ok:false,bad:[],done:false};}
+const QS=new URLSearchParams(typeof location!=="undefined"?location.search:"");
+const TEACHER=QS.has("teacher");
+const SHARED=QS.get("s")?Object.assign({name:QS.get("t")||"配布セット"},decSet(QS.get("s").split("."),QS.get("o"))):null;
+const TKEY=KEY+"_sets";
+function tSets(){try{return JSON.parse(localStorage.getItem(TKEY))||[]}catch(e){return []}}
+function tSave(a){try{localStorage.setItem(TKEY,JSON.stringify(a))}catch(e){}}
+
+/* ===== 点数の記録：初回＋直近5回。模試は問題数が変わるので、％で比べる。合格ラインに初めて届いた回も覚えておく ===== */
+function saveScore(key,s,n){
+  const st=load(),c=st[key]=st[key]||{k:0,first:null,last:[],pass:0};
+  c.k++;const e={r:c.k,s,n};if(!c.first)c.first=e;c.last.push(e);if(c.last.length>5)c.last.shift();
+  let jp=false;if(!c.pass&&s>=Math.ceil(n*PASS)){c.pass=c.k;jp=true;}
+  save(st);return jp;
+}
+const pctOf=e=>Math.round(e.s/(e.n||1)*100);
+function scorePts(c){return (c.first&&!c.last.some(e=>e.r===c.first.r))?[c.first].concat(c.last):c.last.slice();}
+function scoreChart(c){
+  if(!c||!c.last.length)return "";
+  const pts=scorePts(c),W=320,H=150,l=34,r=14,tp=18,b=26;
+  const X=i=>l+(W-l-r)*(pts.length===1?.5:i/(pts.length-1)),Y=v=>tp+(H-tp-b)*(1-v/100);
+  const gap=pts.length>1&&pts[1].r-pts[0].r>1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="点数の推移">`;
+  s+=`<line x1="${l}" y1="${Y(0)}" x2="${W-r}" y2="${Y(0)}" stroke="#ccd3da"/><line x1="${l}" y1="${Y(100)}" x2="${W-r}" y2="${Y(100)}" stroke="#eef0f3"/>`;
+  s+=`<text x="${l-5}" y="${Y(0)+4}" font-size="10" fill="#888" text-anchor="end">0%</text><text x="${l-5}" y="${Y(100)+4}" font-size="10" fill="#888" text-anchor="end">100%</text>`;
+  s+=`<line x1="${l}" y1="${Y(PCT)}" x2="${W-r}" y2="${Y(PCT)}" stroke="#1f9d6b" stroke-dasharray="5 4"/><text x="${W-r}" y="${Y(PCT)-4}" font-size="10" fill="#1f9d6b" text-anchor="end">合格ライン${PCT}%</text>`;
+  for(let i=1;i<pts.length;i++)s+=`<line x1="${X(i-1)}" y1="${Y(pctOf(pts[i-1]))}" x2="${X(i)}" y2="${Y(pctOf(pts[i]))}" stroke="#24527a" stroke-width="2" ${i===1&&gap?'stroke-dasharray="3 4"':""}/>`;
+  pts.forEach((e,i)=>{const ok=e.s>=Math.ceil(e.n*PASS);
+    s+=`<circle cx="${X(i)}" cy="${Y(pctOf(e))}" r="5" fill="${ok?"#1f9d6b":"#d0483f"}" stroke="#fff" stroke-width="1.5"/><text x="${X(i)}" y="${Y(pctOf(e))-9}" font-size="11" font-weight="700" fill="#222" text-anchor="middle">${pctOf(e)}%</text><text x="${X(i)}" y="${H-8}" font-size="10" fill="#666" text-anchor="middle">${e.r===c.first.r?"初回":e.r+"回目"}</text>`;});
+  return `<div class="chart">${s}</svg></div>`;
+}
+/* これまでに間違えた問題（IDで保存。問題が書き換えられてIDが消えたものは無視する） */
+function wrongList(){const w=load().w||{};return Object.keys(w).map(i=>BYID[i]).filter(Boolean).sort((a,b)=>a.n-b.n);}
+
+function head(ch,tt,pg,bar,showHome){$("hch").textContent=ch;$("htt").textContent=tt;$("pg").textContent=pg;$("bar").style.width=bar+"%";$("hbtn").style.display=showHome?"":"none";window.scrollTo(0,0);}
+function qText(q){let s=q.q;if(q.f&&q.f.includes("g"))s=s.replace(/誤っている|誤った|誤り|ならない/,m=>`<span class="em">${m}</span>`);if(q.t)s=s.replace(/2つ選(べ|びなさい)[。．]?/,m=>`<span class="em2">${m}</span>`);return s;}
+function color(p){return p>=0.8?"#1f9d6b":p>=0.6?"#8db33a":p>=0.4?"#e0a020":"#d0483f";}
+function chRows(stat,click,onlyUsed){
+  return CH.map(c=>{const s=stat[c[0]],t=click?` tap" onclick="${click}(${c[0]})`:"";
+    if(!isReady(c[0]))return onlyUsed?"":`<div class="frow none"><span class="nm">${c[1]}</span><span class="tr"></span><span class="v">準備中</span></div>`;
+    if(!s||!s[0])return onlyUsed?"":`<div class="frow none${t}"><span class="nm">${c[1]}</span><span class="tr"></span><span class="v">—</span></div>`;
+    const p=s[1]/s[0];
+    return `<div class="frow${t}"><span class="nm">${c[1]}</span><span class="tr"><i style="width:${Math.max(p*100,3)}%;background:${color(p)}"></i></span><span class="v">${s[1]}/${s[0]}</span></div>`;
+  }).join("");
+}
+
+/* ===== メニュー ===== */
+function home(){
+  S=null;
+  head(CONF.course,CONF.title,"",0,false);
+  const nw=wrongList().length;
+  const sh=SHARED?`<div class="share"><div class="nm">📄 ${esc(SHARED.name)}（${SHARED.items.length}問）</div><div class="ds">先生から配られたセットです。模試と同じルール（選び直しなし・途中は○×だけ）で解きます。${SHARED.lost?"<br>※ "+SHARED.lost+"問は、問題が更新されたため表示できません。":""}</div><button class="btn block" style="margin:0" onclick="startSetExam(SHARED.items,SHARED.name)">このセットを解く ▶</button></div>`:"";
+  const tc=TEACHER?`<div class="sec">先生用</div><div class="menu"><button class="mode wide" onclick="teacherPage()"><div class="nm">セットの作成・印刷・配布</div><div class="ds">分野と問題数を決めて問題のセットを作り、名前を付けて保存。問題版・解答解説版の印刷と、配布用リンクの発行ができます</div></button></div>`:"";
+  $("bd").innerHTML=`${sh}
+   <p class="credit">${CONF.credit}</p>
+   <p class="lead">${READY.length}分野・全${DATA.length}問から出題します${READY.length<CH.length?"（残りの"+(CH.length-READY.length)+"分野は準備中）":""}。本番モードと10問バージョンは、国家試験の出題傾向の配分に合わせて、毎回ちがう組み合わせを抽選します。</p>
+   <div class="sec">解く</div>
+   <div class="menu">
+    <button class="mode wide or" onclick="ratioIntro()"><div class="nm">本番モード（${RATIO_N[0]}問）</div><div class="ds">選び直しなし。途中は○×だけで、正解と解説は解き終えてから。合格ラインは${PCT}%（${Math.ceil(RATIO_N[0]*PASS)}問）</div></button>
+    <button class="mode wide or" onclick="startStudy(drawRatioQ(MATOME_N),'10問バージョン','first')"><div class="nm">10問バージョン</div><div class="ds">時間がないときのお手軽版。間違えたら解説を読んで選び直し、正解にたどり着くまで解きます</div></button>
+    <button class="mode wide" onclick="chPage('solve')"><div class="nm">章を選んで解く</div><div class="ds">苦手な章から10問を抽選。選び直しができます</div></button>
+   </div>
+   <div class="sec">復習する</div>
+   <div class="menu">
+    <button class="mode wide" onclick="wrongPage()"><div class="nm">これまでに間違えた問題（${nw}問）</div><div class="ds">${nw?"間違えた問題がここにたまっています。まとめて解き直したり、解説を読んだりできます":"模試や分野別で間違えた問題が、ここにたまっていきます"}</div></button>
+   </div>
+   <div class="sec">読んで覚える</div>
+   <div class="menu">
+    <button class="mode wide" onclick="chPage('read')"><div class="nm">解説を読む（分野別）</div><div class="ds">分野を選んで、全選択肢の説明と解説を読む。答えを隠して確認することもできます</div></button>
+   </div>
+   <div class="sec">成績</div>
+   <div class="menu">
+    <button class="mode" onclick="scorePage()"><div class="nm">点数の記録</div><div class="ds">模試の初回と直近5回の点数。${PCT}%に届いたかを確認</div></button>
+    <button class="mode" onclick="statPage()"><div class="nm">分野別の正答率（累計）</div><div class="ds">苦手な分野を確認。分野をタップするとその分野を解けます</div></button>
+   </div>${tc}<p class="trial">版：${CONF.version}</p>`;
+  $("ctrl").innerHTML="";
+}
+/* 模試の範囲と問題数（この画面で選ぶ。メニューに戻っても選んだまま） */
+let EXSEL={f:READY.slice(),n:20};
+function examIntro(){
+  S=null;
+  head(CONF.title,"模試","",0,true);
+  const pool=EXSEL.f.reduce((s,c)=>s+(BYCH[c]||[]).length,0);
+  const N=EXSEL.n==="all"?pool:Math.min(EXSEL.n,pool);
+  $("bd").innerHTML=`<div class="sec">範囲（分野）を選ぶ</div>
+   <div class="chips">${CH.map(c=>isReady(c[0])?`<button class="chip ${EXSEL.f.includes(c[0])?"on":""}" onclick="exTog(${c[0]})">${c[1]}（${(BYCH[c[0]]||[]).length}）</button>`:`<button class="chip" disabled style="opacity:.45;cursor:default">${c[1]}（準備中）</button>`).join("")}</div>
+   <div class="chips"><button class="chip" onclick="exAll(1)">すべて選ぶ</button><button class="chip" onclick="exAll(0)">すべて外す</button></div>
+   <div class="sec">問題数</div>
+   <div class="chips">${N_CHOICES.map(v=>`<button class="chip ${EXSEL.n===v?"on":""}" onclick="exN('${v}')">${v==="all"?"範囲の全問（"+pool+"問）":v+"問"}</button>`).join("")}</div>
+   ${N?`<div class="rule"><b>模試のルール</b><br>・選んだ${EXSEL.f.length}分野から同じ数ずつ、合計${N}問を出題します（割り切れないときは、1問多い分野を抽選）。<br>・選び直しはできません。1回選んだら確定です。<br>・「2つ選べ」の問題は、2つ選んで［解答する］を押し、2つとも正しいときだけ正解です。<br>・途中でわかるのは ○ か × だけです。正解と解説は、解き終えたあとに見られます。<br>・合格ラインは ${PCT}%（${Math.ceil(N*PASS)}問）です。</div>
+   <p class="lead">解き終えたら、まず間違えた問題を解き直し、そのあとで解説を読むのがおすすめです。</p>`:`<p class="lead">分野を1つ以上選んでください。</p>`}`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button><button class="btn" ${N?"":"disabled"} onclick="startExam()">はじめる（${N}問） ▶</button>`;
+}
+function exTog(c){const i=EXSEL.f.indexOf(c);if(i>=0)EXSEL.f.splice(i,1);else EXSEL.f.push(c);examIntro();}
+function exAll(on){EXSEL.f=on?READY.slice():[];examIntro();}
+function exN(v){EXSEL.n=v==="all"?"all":+v;examIntro();}
+function goHome(){
+  if(S&&!S.fin&&!confirm("途中でやめると、この回の結果は残りません。メニューに戻りますか？"))return;
+  home();
+}
+/* 分野を選ぶ画面（解く／読む 共通） */
+function chPage(kind){
+  S=null;
+  head(CONF.title,kind==="solve"?"章を選んで解く":"解説を読む（分野別）","",0,true);
+  const stat=load().ch||{};
+  $("bd").innerHTML=`<p class="lead">${kind==="solve"?"分野を選ぶと、その分野から10問を抽選します。間違えたら解説を読んで選び直せます。":"分野を選ぶと、その分野の問題と解説を20問ずつ読めます。"}</p><div class="chs">${CH.map(c=>{const s=stat[c[0]];
+    if(!isReady(c[0]))return `<button class="chb" disabled style="opacity:.45;cursor:default">${FN[c[0]]}<small>準備中</small></button>`;
+    return `<button class="chb" onclick="${kind==="solve"?"solveCh":"readCh"}(${c[0]})">${FN[c[0]]}<small>${(BYCH[c[0]]||[]).length}問${s&&s[0]?"　これまでの正答率 "+Math.round(s[1]/s[0]*100)+"%（"+s[1]+"/"+s[0]+"）":""}</small></button>`;}).join("")}</div>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>`;
+}
+/* ===== 本番形式（10問）===== */
+function hbPool(keys){const out=[];keys.forEach(k=>{const c=typeof k==="number"?k:+String(k)[0],r=typeof k==="number"?"":String(k).slice(1);(BYCH[c]||[]).forEach(q=>{if(!q.t&&(!r||q.r===r))out.push(q);});});return out;}
+function hbAlts(slot){let a=slot[2].map(hbPool).filter(p=>p.length);if(!a.length&&slot[3])a=slot[3].map(hbPool).filter(p=>p.length);return a;}
+function drawHonban(){
+  const ids={},gs={},list=[];
+  HONBAN.forEach(slot=>{
+    const alts=shuffle(hbAlts(slot));let q=null;
+    for(const pool of alts){q=shuffle(pool).find(x=>!ids[x.i]&&!(x.g&&gs[x.g]));if(q)break;}
+    if(!q)for(const pool of alts){q=shuffle(pool).find(x=>!ids[x.i]);if(q)break;}
+    if(q){ids[q.i]=1;if(q.g)gs[q.g]=1;const it=makeItem(q);it.no=slot[0];list.push(it);}
+  });
+  return list;
+}
+function honbanIntro(){
+  S=null;
+  head(CONF.title,"本番形式（22問）","",0,true);
+  const rows=HONBAN.map(sl=>{const sub=!sl[2].map(hbPool).some(p=>p.length)&&sl[3];return `<tr><td>問${sl[0]}</td><td>${sl[1]}${sub?"<br><span style=\"font-size:12px;color:#888\">（"+FN[11]+"が準備中のため、"+FN[sl[3][0][0]]+"から出題）</span>":""}</td></tr>`;}).join("");
+  $("bd").innerHTML=`<div class="rule"><b>本番形式のルール</b><br>・国家試験の問24〜45と同じテーマの順に、22問を解きます。<br>・選び直しはできません。1回選んだら確定です。<br>・「2つ選べ」の問題は出ません。<br>・途中でわかるのは ○ か × だけです。正解と解説は、22問を解き終えたあとに見られます。<br>・合格ラインは ${PCT}%（${Math.ceil(22*PASS)}問）です。</div>
+   <table class="hb" style="width:100%;border-collapse:collapse;font-size:14px;margin:8px 0">${rows}</table>
+   <p class="note">本試験には図の問題が毎年1問ありますが、この模試には図の問題は入っていません。</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button><button class="btn" onclick="startList(drawHonban(),'本番形式')">はじめる（22問） ▶</button>`;
+}
+/* ===== 出題傾向の模試：過去問（出典がオリジナル以外）の章ごとの数の割合で配る ===== */
+let RTN=RATIO_N[0];
+function pastOf(c){return (BYCH[c]||[]).filter(q=>srcOf(q)).length;}
+/* 配る単位（組）：[章の配列, 重み]。RATIO_ALLOC があればそれを、なければ過去問のある章を1章ずつ（重み＝過去問の数）。準備中の章は除く */
+function ratioGroups(){
+  const g=RATIO_ALLOC?RATIO_ALLOC.map(([cs,w])=>[cs.filter(isReady),w]):READY.map(c=>[[c],pastOf(c)]);
+  return g.filter(([cs,w])=>cs.length&&w>0);
+}
+function gPool(cs){return CH.map(c=>c[0]).filter(c=>cs.includes(c)).flatMap(c=>BYCH[c]||[]);}
+function gName(cs){return cs.length>1?`第${cs[0]}〜${cs[cs.length-1]}章 ${cs.map(c=>CN[c]).join("・")}`:FN[cs[0]];}
+/* 各組の取り分（小数）。整数部分は必ず出し、端数は「端数の大きさ＝出る確率」で抽選（系統抽出）。
+   何回か解くと、少ない章も割合どおりに出る */
+function ratioQuota(N){const g=ratioGroups(),tot=g.reduce((s,x)=>s+x[1],0);return g.map(x=>N*x[1]/tot);}
+function ratioCounts(N){
+  const g=ratioGroups(),q=ratioQuota(N),cap=g.map(x=>gPool(x[0]).length),ix=g.map((_,i)=>i),cnt=[];
+  let left=N;ix.forEach(i=>{cnt[i]=Math.min(Math.floor(q[i]),cap[i]);left-=cnt[i];});
+  let u=Math.random(),acc=0;
+  shuffle(ix).forEach(i=>{const r=q[i]-Math.floor(q[i]),a=acc;acc+=r;let k=Math.floor(acc-u+1)-Math.floor(a-u+1);while(k-->0&&left>0&&cnt[i]<cap[i]){cnt[i]++;left--;}});
+  while(left>0){const open=ix.filter(i=>cnt[i]<cap[i]);if(!open.length)break;cnt[shuffle(open)[0]]++;left--;}
+  return cnt;
+}
+function drawRatioQ(N){return drawRatio(N).map(it=>it.q);}
+function drawRatio(N){const g=ratioGroups(),cnt=ratioCounts(N),list=[];g.forEach((x,i)=>{if(cnt[i])list.push(...pickPool(gPool(x[0]),cnt[i]));});return list.sort((a,b)=>a.n-b.n).map(makeItem);}
+function ratioIntro(){
+  S=null;
+  head(CONF.title,"本番モード","",0,true);
+  const g=ratioGroups(),qt=ratioQuota(RTN),tot=g.reduce((s,x)=>s+x[1],0),rng=i=>{const f=Math.floor(qt[i]+1e-9);return qt[i]-f>1e-9?f+"〜"+(f+1)+"問":f+"問";};
+  const rows=g.map((x,i)=>`<tr><td>${gName(x[0])}</td><td style="text-align:right">${RATIO_ALLOC?"":"過去問 "+x[1]+"問（"}${Math.round(x[1]/tot*100)}%${RATIO_ALLOC?"":"）"}</td><td style="text-align:right"><b>${rng(i)}</b></td></tr>`).join("");
+  $("bd").innerHTML=`${RATIO_N.length>1?`<div class="sec">問題数</div>
+   <div class="chips">${RATIO_N.map(v=>`<button class="chip ${RTN===v?"on":""}" onclick="RTN=${v};ratioIntro()">${v}問</button>`).join("")}</div>`:""}
+   <div class="rule"><b>本番モードのルール</b><br>・${RATIO_ALLOC?"国家試験の"+RATIO_SRC+"の配分で":"国家試験の過去問の章ごとの数の割合で"}、各章の出題数を決めます。<br>・問題は、すべて国家試験の過去問です。<br>・選び直しはできません。1回選んだら確定です。<br>・「2つ選べ」の問題が出ることもあります。2つ選んで［解答する］を押し、2つとも正しいときだけ正解です。<br>・途中でわかるのは ○ か × だけです。正解と解説は、${RTN}問を解き終えたあとに見られます。<br>・合格ラインは ${PCT}%（${Math.ceil(RTN*PASS)}問）です。</div>
+   <table style="width:100%;border-collapse:collapse;font-size:14px;margin:8px 0">${rows}</table>
+   ${READY.length<CH.length?`<p class="note">準備中の章は入っていません。章が増えると、割合も自動で変わります。</p>`:""}`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button><button class="btn" onclick="startList(drawRatio(RTN),'本番モード')">はじめる（${RTN}問） ▶</button>`;
+}
+function solveCh(c){startStudy(pickFrom(c,10),FN[c],"first");}
+function readCh(c){readPage("ch",c,0);}
+
+
+/* ===== 出題 ===== */
+let S=null;   // 進行中の回
+let EX=null;  // 直近の本番（1周目）の結果。解説表示と解き直しで使う
+function startList(list,nm){if(!list.length)return;S={list,title:nm+"（"+list.length+"問）",first:true,i:0,score:0,fin:false};EX=null;show();}
+function startExam(){
+  const list=drawExam(EXSEL.f,EXSEL.n).map(makeItem);if(!list.length)return;
+  S={list,title:"模試（"+list.length+"問）",first:true,i:0,score:0,fin:false};EX=null;show();
+}
+/* 配布セット・保存したセットを模試と同じ形式で解く（問題も選択肢の並びも固定） */
+function startSetExam(items,name){
+  if(!items.length)return;
+  S={list:items.map(it=>fixedItem(it.q,it.ord)),title:name,first:true,set:name,i:0,score:0,fin:false};EX=null;show();
+}
+function startRetry(){
+  const miss=EX.pending.map(q=>makeItem(q));
+  S={list:miss,title:"間違えた問題の解き直し",first:false,i:0,score:0,fin:false};show();
+}
+function show(){
+  const it=S.list[S.i],q=it.q;
+  head(S.title,`問 ${S.list[S.i].no||S.i+1}`,`${S.i+1} / ${S.list.length}`,S.i/S.list.length*100,true);
+  let m=marks(q);
+  let h=`<div class="qnum">問${S.i+1}　${m}</div><div class="q">${qText(q)}</div><div class="opts">`;
+  it.ord.forEach((d,k)=>{h+=`<button class="opt" id="o${k}" onclick="tap(${k})"><span class="mk">${L[k]}</span><span>${q.o[d][0]}</span></button>`;});
+  h+=`</div><div id="after"></div>`;
+  $("bd").innerHTML=h;
+  $("ctrl").innerHTML=`<button class="btn" id="go" disabled>${q.t?"2つ選んでください":"選択肢をタップ"}</button>`;
+}
+/* 1回選んだら確定。○×だけを表示し、正答の位置も解説も出さない */
+function tap(k){
+  const it=S.list[S.i];if(it.done)return;
+  if(it.q.t){
+    const i=it.sel.indexOf(k);if(i>=0)it.sel.splice(i,1);else{if(it.sel.length>=2)return;it.sel.push(k);}
+    for(let j=0;j<4;j++)$("o"+j).classList.toggle("sel",it.sel.includes(j));
+    const go=$("go"),two=it.sel.length===2;go.disabled=!two;go.textContent=two?"解答する":"2つ選んでください";go.onclick=two?()=>judgeExam(it.sel.slice()):null;
+    return;
+  }
+  judgeExam([k]);
+}
+function judgeExam(pk){
+  const it=S.list[S.i];if(it.done)return;
+  it.done=true;it.pk=pk;it.pick=pk[0];
+  const ans=ansIdx(it);it.ok=pk.length===ans.length&&pk.every(k=>ans.includes(k));if(it.ok)S.score++;
+  for(let j=0;j<4;j++){const b=$("o"+j);b.classList.remove("sel");b.classList.add("dis");b.onclick=null;if(!pk.includes(j))b.classList.add("dim");}
+  pk.forEach(k=>$("o"+k).classList.add(it.ok?"correct":it.q.t?"sel":"wrong"));
+  $("after").innerHTML=it.ok?`<div class="vd ok">○ 正解</div>`:`<div class="vd ng">× 不正解<small>${it.q.t?"2つとも正しいときだけ正解です。":""}正解と解説は、解き終えたあとに確認できます</small></div>`;
+  const last=S.i+1>=S.list.length,go=$("go");
+  go.disabled=false;go.textContent=last?"結果を見る ▶":"次の問題 ▶";
+  go.onclick=()=>{if(last)finish();else{S.i++;show();}};
+}
+function finish(){
+  S.fin=true;
+  if(S.first){
+    EX={items:S.list,score:S.score,pending:S.list.filter(it=>!it.ok).map(it=>it.q),rounds:0,set:S.set||""};
+    record(S.list,!S.set);
+    if(!S.set)EX.jp=saveScore("sc",S.score,S.list.length);
+    result();
+  }else{
+    EX.pending=S.list.filter(it=>!it.ok).map(it=>it.q);EX.rounds++;
+    retryResult();
+  }
+}
+
+/* 1回目の解答を記録：分野別の正答率に足し、間違えた問題を「これまでに間違えた問題」に入れる */
+function record(list,isExam){
+  const st=load();st.ch=st.ch||{};st.w=st.w||{};
+  list.forEach(it=>{const a=st.ch[it.q.c]=st.ch[it.q.c]||[0,0];a[0]++;if(it.ok)a[1]++;else st.w[it.q.i]=1;});
+  st.n=(st.n||0)+list.length;if(isExam)st.runs=(st.runs||0)+1;save(st);
+}
+
+/* ===== 学習用の出題（分野を選んで解く・間違えた問題の復習）=====
+   間違えたら、選んだ肢の説明だけを出して選び直し。正解したら全部の説明と解説を出す。
+   rec: first＝1回目の正誤を記録／review＝1回目で正解したら「間違えた問題」から外す／none＝記録しない */
+function startStudy(qs,title,rec,kind){
+  if(!qs.length)return;
+  S={mode:"study",list:qs.map(makeItem),title,rec,kind,i:0,score:0,fin:false};showS();
+}
+function showS(){
+  const it=S.list[S.i],q=it.q;
+  head(S.title,`問 ${S.i+1}`,`${S.i+1} / ${S.list.length}`,S.i/S.list.length*100,true);
+  let m=marks(q);
+  let h=`<div class="qnum">問${S.i+1}　${m}</div><div class="q">${qText(q)}</div><div class="opts">`;
+  it.ord.forEach((d,k)=>{h+=`<button class="opt" id="o${k}" onclick="tapS(${k})"><span class="mk">${L[k]}</span><span><span>${q.o[d][0]}</span><span class="ex" id="e${k}">${q.o[d][1]}</span></span></button>`;});
+  h+=`</div><div id="after"></div>`;
+  $("bd").innerHTML=h;
+  $("ctrl").innerHTML=`<button class="btn" id="go" disabled>${q.t?"2つ選んでください":"選択肢をタップ"}</button>`;
+}
+function tapS(k){
+  const it=S.list[S.i];if(it.done||it.bad.includes(k)||it.found.includes(k))return;
+  const b=$("o"+k);
+  if(it.q.t){
+    const need=2-it.found.length,i=it.sel.indexOf(k);
+    if(i>=0)it.sel.splice(i,1);else{if(it.sel.length>=need)return;it.sel.push(k);}
+    for(let j=0;j<4;j++)if(!it.bad.includes(j)&&!it.found.includes(j))$("o"+j).classList.toggle("sel",it.sel.includes(j));
+    const go=$("go"),ok=it.sel.length===need;go.disabled=!ok;go.textContent=ok?"解答する":(need===2?"2つ選んでください":"もう1つ選んでください");go.onclick=ok?judgeS:null;
+    return;
+  }
+  it.tries++;if(!it.pk.length)it.pk=[k];
+  if(!isC(it.q,it.ord[k])){
+    it.bad.push(k);if(it.pick<0)it.pick=k;
+    b.classList.add("wrong","dis");b.onclick=null;$("e"+k).classList.add("on");
+    $("after").innerHTML=`<div class="vd ng">× ちがいます<small>選んだ選択肢の説明を読んで、もう一度選びましょう</small></div>`;
+    return;
+  }
+  it.done=true;if(!it.bad.length){it.ok=true;it.pick=k;S.score++;}
+  b.classList.add("correct");
+  doneS();
+}
+/* 2つ選べの判定（学習用）：合っていた肢は緑で確定、ちがう肢は説明を出す。2つそろうまで選び直し */
+function judgeS(){
+  const it=S.list[S.i],sel=it.sel.splice(0);it.tries++;if(!it.pk.length)it.pk=sel.slice();
+  sel.forEach(k=>{const b=$("o"+k);b.classList.remove("sel");b.classList.add("dis");b.onclick=null;$("e"+k).classList.add("on");
+    if(isC(it.q,it.ord[k])){it.found.push(k);b.classList.add("correct");}else{it.bad.push(k);b.classList.add("wrong");}});
+  if(it.found.length===2){it.done=true;if(it.tries===1){it.ok=true;S.score++;}doneS();return;}
+  const go=$("go"),need=2-it.found.length;go.disabled=true;go.onclick=null;go.textContent=need===2?"2つ選んでください":"もう1つ選んでください";
+  $("after").innerHTML=`<div class="vd ng">× ${it.found.length?"1つは正解です（緑）":"2つともちがいます"}<small>選んだ選択肢の説明を読んで、${need===2?"もう一度2つ":"残りの1つを"}選びましょう</small></div>`;
+}
+function doneS(){
+  const it=S.list[S.i];
+  for(let j=0;j<4;j++){const o=$("o"+j);o.classList.add("dis");o.classList.remove("sel");o.onclick=null;$("e"+j).classList.add("on");if(it.q.t&&isC(it.q,it.ord[j]))o.classList.add("correct");}
+  $("after").innerHTML=`<div class="vd ok">○ 正解${it.tries>1?"（"+it.tries+"回目）":""}</div><div class="z">${it.q.x}</div>`;
+  const last=S.i+1>=S.list.length,go=$("go");
+  go.disabled=false;go.textContent=last?"結果を見る ▶":"次の問題 ▶";
+  go.onclick=()=>{if(last)finishS();else{S.i++;showS();}};
+}
+function finishS(){
+  S.fin=true;
+  if(S.rec==="first")record(S.list,false);
+  const ten=false,jp=false;
+  if(S.rec==="review"){const st=load();st.w=st.w||{};S.list.forEach(it=>{if(it.ok)delete st.w[it.q.i];});save(st);}
+  const n=S.list.length,sc=S.score,miss=S.list.filter(it=>!it.ok).map(it=>it.q),stat={},title=S.title,rec=S.rec;
+  S.list.forEach(it=>{const a=stat[it.q.c]=stat[it.q.c]||[0,0];a[0]++;if(it.ok)a[1]++;});
+  head(title,"結果","",100,true);
+  const left=wrongList().length;
+  $("bd").innerHTML=`<div class="center"><div style="font-size:13px;color:#666">1回目で正解できた数</div><div class="big">${sc} / ${n}</div>
+    <div class="lead">${miss.length===0?"全問、1回目で正解です！":"1回目で間違えた問題は "+miss.length+" 問です。もう一度解いて、1回で正解できるか確かめましょう。"}${rec==="review"?"<br>1回目で正解した問題は「これまでに間違えた問題」から外しました（残り "+left+" 問）。":""}</div></div>
+    ${miss.length?`<button class="btn block" id="again">間違えた問題だけもう一度（${miss.length}問） ▶</button>`:""}
+        ${Object.keys(stat).length>1?`<div class="sec">今回の分野別</div>${chRows(stat,"",true)}`:""}
+    <p class="note">${rec==="first"?"1回目の正誤は「分野別の正答率（累計）」に入り、間違えた問題は「これまでに間違えた問題」にたまります。":rec==="review"?"復習の結果は、分野別の正答率には入りません。":"解き直しの結果は記録されません。"}</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>`;
+  if(miss.length)$("again").onclick=()=>startStudy(miss,"間違えた問題の解き直し","none");
+}
+
+/* ===== これまでに間違えた問題 ===== */
+function wrongPage(){
+  S=null;
+  head(CONF.title,"これまでに間違えた問題","",0,true);
+  const w=wrongList(),stat={};w.forEach(q=>{stat[q.c]=(stat[q.c]||0)+1;});
+  if(!w.length){
+    $("bd").innerHTML=`<p class="lead">いまは、たまっている問題がありません。本番モード・10問バージョン・章を選んで解く で1回目に間違えた問題が、ここにたまっていきます。</p>`;
+    $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>`;return;
+  }
+  $("bd").innerHTML=`<div class="center"><div style="font-size:13px;color:#666">たまっている問題</div><div class="big">${w.length} 問</div></div>
+    <button class="btn block" onclick="solveWrong()">解き直す（${Math.min(10,w.length)}問） ▶</button>
+    <button class="btn block sub" onclick="readPage('wrong',0,0)">解説を読む</button>
+    <div class="sec">分野ごとの内訳</div>
+    <div class="chs">${CH.filter(c=>stat[c[0]]).map(c=>`<button class="chb" onclick="solveWrong(${c[0]})">${FN[c[0]]}<small>${stat[c[0]]}問　タップでこの分野だけ解き直す</small></button>`).join("")}</div>
+    <p class="note">解き直して1回目で正解できた問題は、ここから外れます。選び直して正解した問題は残ります。</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>`;
+}
+function solveWrong(c){
+  let w=wrongList();if(c)w=w.filter(q=>q.c===c);
+  startStudy(shuffle(w).slice(0,10).sort((a,b)=>a.n-b.n),c?"間違えた問題（"+CN[c]+"）":"間違えた問題の復習","review");
+}
+
+/* ===== 解説を読む（分野別／間違えた問題）。20問ずつ表示。「答えを隠す」で自分で確認できる ===== */
+let HIDE=false;
+const PER=20;
+function readPage(kind,val,page){
+  S=null;
+  const all=kind==="ch"?BYCH[val]:wrongList(),pages=Math.max(1,Math.ceil(all.length/PER));
+  page=Math.min(Math.max(page,0),pages-1);
+  head(kind==="ch"?"解説を読む（分野別）":"これまでに間違えた問題",kind==="ch"?FN[val]:"解説を読む",`${page+1} / ${pages}`,0,true);
+  let h="";
+  if(kind==="ch")h+=`<div class="chips">${CH.filter(c=>isReady(c[0])).map(c=>`<button class="chip ${c[0]===val?"on":""}" onclick="readPage('ch',${c[0]},0)">${c[1]}</button>`).join("")}</div>`;
+  h+=`<label class="sw"><input type="checkbox" id="hsw" ${HIDE?"checked":""} onchange="HIDE=this.checked;$('rd').classList.toggle('hide',HIDE)">答えを隠す（自分で考えてから「答えを見る」で確認）</label>`;
+  h+=`<div class="pgr">全${all.length}問のうち ${all.length?page*PER+1:0}〜${Math.min((page+1)*PER,all.length)}問目</div><div id="rd" class="${HIDE?"hide":""}">`;
+  all.slice(page*PER,(page+1)*PER).forEach((q,n)=>{
+    h+=`<div class="card"><div class="qnum">${page*PER+n+1}　${marks(q)}</div><div class="q">${qText(q)}</div>`;
+    shuffle([0,1,2,3]).forEach((d,k)=>{const c=isC(q,d);h+=`<div class="ro ${c?"c":""}"><span class="h">${L[k]}．${q.o[d][0]}</span>${c?`<span class="tag ok">正解</span>`:""}${q.o[d][1]?`<span class="e">${q.o[d][1]}</span>`:""}</div>`;});
+    h+=`<button class="reveal" onclick="this.parentNode.classList.add('open')">答えを見る</button><div class="z">${q.x}</div></div>`;});
+  h+=`</div>`;
+  $("bd").innerHTML=h;
+  const a=`'${kind}',${val}`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="${kind==="ch"?"chPage('read')":"wrongPage()"}">戻る</button>
+    <button class="btn sub" style="margin-left:auto" ${page<=0?"disabled":""} onclick="readPage(${a},${page-1})">◀ 前の20問</button>
+    <button class="btn" style="margin-left:0" ${page>=pages-1?"disabled":""} onclick="readPage(${a},${page+1})">次の20問 ▶</button>`;
+}
+
+/* ===== 結果（1周目） ===== */
+function result(){
+  const n=EX.items.length,sc=EX.score,need=Math.ceil(n*PASS),ok=sc>=need,stat={};
+  EX.items.forEach(it=>{const a=stat[it.q.c]=stat[it.q.c]||[0,0];a[0]++;if(it.ok)a[1]++;});
+  head(EX.set||"模試","結果","",100,true);
+  const miss=EX.pending.length,rec=EX.set?null:load().sc;
+  const grow=rec&&rec.k>1?`<div class="grow">初回 ${pctOf(rec.first)}% → 今回 ${Math.round(sc/n*100)}%</div>`:"";
+  $("bd").innerHTML=`<div class="center"><div style="font-size:13px;color:#666">今回の点数</div><div class="big">${sc} / ${n}</div>
+    <div class="pass ${ok?"ok":"ng"}">${ok?(EX.jp?"🎉 はじめて合格ライン（"+PCT+"%）に到達！":"🎉 合格ライン（"+PCT+"%）到達"):"合格ライン（"+need+"問）まで あと"+(need-sc)+"問"}</div>${grow}
+    <div class="lead">${EX.items.length-sc===0?"全問正解です！":miss===0?"間違えた問題は、すべて解き直しで正解できました。解説で確認しておきましょう。":"まず解説を見ずに、間違えた "+miss+" 問を解き直してみましょう。そのあとで解説を読むと記憶に残りやすくなります。"}</div></div>
+    ${miss?`<button class="btn block" onclick="startRetry()">間違えた問題をもう一度（${miss}問） ▶</button>`:""}
+    <button class="btn block ${miss?"sub":""}" onclick="review('all')">解説を見る</button>
+    ${rec?`<div class="sec">点数の記録（初回＋直近5回）</div>${scoreChart(rec)}`:""}
+    <div class="sec">今回の分野別</div>${chRows(stat,"",true)}
+    <p class="note">${EX.set?"配布セットの点数は「点数の記録」には入りません（同じ問題をくり返し解けるため）。分野別の正答率と「これまでに間違えた問題」には入ります。":""}1回ぶんの結果は問題数が少ないので、弱点はメニューの「分野別の正答率（累計）」で確認しましょう。点数として残るのは、この1周目の結果だけです。</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>`;
+}
+function retryResult(){
+  const n=S.list.length,sc=S.score,miss=EX.pending.length;
+  head("間違えた問題の解き直し","結果","",100,true);
+  $("bd").innerHTML=`<div class="center"><div style="font-size:13px;color:#666">解き直し ${EX.rounds}周目</div><div class="big">${sc} / ${n}</div>
+    <div class="lead">${miss===0?"間違えた問題をすべて正解できました。解説を読んで仕上げましょう。":"まだ "+miss+" 問残っています。もう一度解くか、解説で確認しましょう。"}</div></div>
+    ${miss?`<button class="btn block" onclick="startRetry()">残りの問題をもう一度（${miss}問） ▶</button>`:""}
+    <button class="btn block ${miss?"sub":""}" onclick="review('${EX.score<EX.items.length?"miss":"all"}')">解説を見る</button>
+    <p class="note">解き直しの結果は、点数や分野別の正答率には入りません。</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="result()">1周目の結果へ</button>`;
+}
+
+/* ===== 解説（終了後だけ見られる）。選択肢は1周目に出題された並びのまま ===== */
+function review(mode){
+  head(EX.set||"模試","解説","",100,true);
+  const items=EX.items.map((it,n)=>[it,n]).filter(([it])=>mode==="all"||!it.ok);
+  const nm=EX.items.filter(it=>!it.ok).length;
+  let h=`<div class="chips"><button class="chip ${mode==="all"?"on":""}" onclick="review('all')">すべて（${EX.items.length}問）</button><button class="chip ${mode==="miss"?"on":""}" onclick="review('miss')">間違えた問題だけ（${nm}問）</button></div>`;
+  if(!items.length)h+=`<p class="lead">間違えた問題はありません。</p>`;
+  items.forEach(([it,n])=>{const q=it.q;
+    h+=`<div class="card ${it.ok?"":"miss"}"><div class="qnum">問${n+1}　${marks(q)}<span style="color:${it.ok?"#1f9d6b":"#d0483f"}">${it.ok?"○ 正解":"× 不正解"}</span></div><div class="q">${qText(q)}</div>`;
+    it.ord.forEach((d,k)=>{const c=isC(q,d),mine=it.pk.includes(k);
+      h+=`<div class="ro ${c?"c":mine?"w":""}"><span class="h">${L[k]}．${q.o[d][0]}</span>${c?`<span class="tag ok">正解</span>`:""}${mine?`<span class="tag ${c?"ok":"ng"}">あなたの解答</span>`:""}${q.o[d][1]?`<span class="e">${q.o[d][1]}</span>`:""}</div>`;});
+    h+=`<div class="z">${q.x}</div></div>`;});
+  $("bd").innerHTML=h;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="result()">結果へ戻る</button>${EX.pending.length?`<button class="btn" onclick="startRetry()">間違えた問題をもう一度 ▶</button>`:""}`;
+}
+
+/* ===== 分野別の正答率（累計） ===== */
+function statPage(){
+  head(CONF.title,"分野別の正答率（累計）","",0,true);
+  S=null;
+  const st=load(),stat=st.ch||{},n=st.n||0;
+  $("bd").innerHTML=`<p class="lead">${n?`これまでに解いた ${n}問ぶん（本番モード・10問バージョン・章を選んで解く）の1回目の正誤を、分野ごとに合計しています。分野をタップすると、その分野から10問を解けます。`:"まだ記録がありません。問題を解くと、ここに結果がたまります。"}</p>${chRows(stat,"solveCh")}
+    <p class="note">解き直しと復習の結果は入りません。記録はこの端末のブラウザに保存され、端末やブラウザを替えると引き継がれません。緑は80%以上、黄緑は60%以上、橙は40%以上、赤は40%未満です。</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>${n?`<button class="btn sub" style="margin-left:auto" onclick="resetRec()">記録を消す</button>`:""}`;
+}
+function resetRec(){if(confirm("点数の記録・分野別の正答率・「これまでに間違えた問題」をすべて消します。よろしいですか？")){save({});statPage();}}
+
+/* ===== 点数の記録 ===== */
+function scorePage(){
+  S=null;
+  head(CONF.title,"点数の記録","",0,true);
+  const c=load().sc;
+  let h;
+  if(!c||!c.last.length)h=`<div class="sec">模試</div><p class="lead">まだ記録がありません。</p>`;
+  else{const lastE=c.last[c.last.length-1];
+    h=`<div class="sec">模試（これまでに ${c.k}回）</div>${scoreChart(c)}
+     <div class="center"><span class="pass ${c.pass?"ok":"ng"}">${c.pass?"🎉 "+PCT+"%到達（"+(c.pass===1?"初回":c.pass+"回目")+"で到達）":PCT+"%はまだ未到達"}</span>${c.k>1?`<div class="grow">初回 ${pctOf(c.first)}% → 最新 ${pctOf(lastE)}%</div>`:""}</div>`;}
+  $("bd").innerHTML=h+`<p class="note">模試の初回と直近5回の点数を、正答率（％）で残します。問題数がちがう回どうしも比べられます。記録するのは1回目の解答だけで、解き直し・復習・配布セットは入りません。緑の点は${PCT}%以上、赤の点は${PCT}%未満です。記録はこの端末のブラウザに保存されます。</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>`;
+}
+
+/* ===== 先生用メニュー（URLの末尾に ?teacher を付けて開いたときだけ表示）===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain=s=>String(s).replace(/<[^>]+>/g,"");
+function setURL(st){return location.href.split(/[?#]/)[0]+"?s="+st.ids.join(".")+"&o="+st.o+"&t="+encodeURIComponent(st.name);}
+function teacherPage(){
+  S=null;DRAFT=null;
+  head("先生用","セットの作成・印刷・配布","",0,true);
+  const a=tSets();
+  $("bd").innerHTML=`<p class="lead">問題を抽選してセットとして保存すると、同じ問題・同じ選択肢の並びで、印刷と配布ができます。保存先はこのPCのブラウザです。</p>
+    <button class="btn block" onclick="customPage()">分野と問題数を決めて作る ▶</button>
+    <div class="btns"><button class="btn sub" onclick="ratioDraw(10)">出題傾向の配分で作る（10問）</button><button class="btn sub" onclick="ratioDraw(13)">出題傾向の配分で作る（13問）</button></div>
+    <p class="note" style="margin:0 0 6px">本番モードと同じ配分（${RATIO_SRC}）で抽選します。</p>
+    <div class="sec">保存したセット（${a.length}）</div>
+    ${a.length?a.map((s,i)=>`<div class="trow" onclick="setPage(${i})"><b>${esc(s.name)}</b><span>${s.ids.length}問</span><small>${s.d||""}</small></div>`).join(""):'<p class="lead">まだ保存したセットはありません。</p>'}
+    <p class="note">紙の試験の前に問題を見られたくない場合は、配布用リンクを試験のあとに配ってください。</p>`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="home()">メニューへ</button>`;
+}
+let DRAFT=null;
+let DRAFT_F=null,DRAFT_RE=null,DRAFT_NM="セット";  // 入れ替え候補の絞り込み／抽選し直しの方法／名前の初期値
+
+/* ===== 分野と問題数を決めて作る ===== */
+const CUS_MAX=100;
+let CUS={cnt:{},t:true};
+function cusOK(q){return CUS.t||!q.t;}
+function cusPool(c){return (BYCH[c]||[]).filter(cusOK);}
+function cusTotal(){return CH.reduce((s,c)=>s+(CUS.cnt[c[0]]||0),0);}
+function customPage(){
+  S=null;DRAFT=null;
+  head("先生用","分野と問題数を決めて作る","",0,true);
+  CH.forEach(c=>{const m=cusPool(c[0]).length;if((CUS.cnt[c[0]]||0)>m)CUS.cnt[c[0]]=m;});
+  $("bd").innerHTML=`<p class="lead">分野ごとに出題数を決めてください。授業の進み具合に合わせた小テストや、特定の分野を厚くした模試を作れます（合計${CUS_MAX}問まで）。</p>
+    <div class="sec">問題の種類</div>
+    <div class="flt"><label class="sw" style="margin:0"><input type="checkbox" ${CUS.t?"checked":""} onchange="CUS.t=this.checked;customPage()">✌2つ選べを含める</label></div>
+    <div class="sec">分野ごとの出題数</div>
+    <div class="chips"><button class="chip" onclick="cusPreset('zero')">すべて0にする</button></div>
+    ${CH.filter(c=>isReady(c[0])).map(c=>{const m=cusPool(c[0]).length,n=CUS.cnt[c[0]]||0;
+      return `<div class="crow ${n?"on":""}" id="cr${c[0]}"><span class="nm">${FN[c[0]]}<small>${m}問から</small></span><span class="st"><button onclick="cusAdd(${c[0]},-1)">−</button><input type="number" inputmode="numeric" min="0" max="${m}" id="cn${c[0]}" value="${n}" onchange="cusSet(${c[0]},this.value)"><button onclick="cusAdd(${c[0]},1)">＋</button></span></div>`;}).join("")}`;
+  cusCtrl();
+}
+function cusCtrl(){
+  const n=cusTotal(),over=n>CUS_MAX;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="teacherPage()">戻る</button><span class="tot" style="margin-left:auto">合計 ${n}問${over?"（"+CUS_MAX+"問までにしてください）":""}</span><button class="btn" style="margin-left:8px" ${n&&!over?"":"disabled"} onclick="cusDraw()">この配分で抽選 ▶</button>`;
+}
+function cusSet(c,v){
+  const m=cusPool(c).length;v=Math.max(0,Math.min(m,parseInt(v,10)||0));CUS.cnt[c]=v;
+  $("cn"+c).value=v;$("cr"+c).classList.toggle("on",v>0);cusCtrl();
+}
+function cusAdd(c,dv){cusSet(c,(CUS.cnt[c]||0)+dv);}
+function cusPreset(kind){
+  CUS.cnt={};
+    customPage();
+}
+/* 絞り込んだ問題から n問。同じ論点グループはなるべく重ねず、足りないときだけ重ねる */
+function pickPool(pool,n){
+  const sh=shuffle(pool),used={},got=[],rest=[];
+  sh.forEach(q=>{if(got.length>=n)return;if(q.g&&used[q.g]){rest.push(q);return;}if(q.g)used[q.g]=1;got.push(q);});
+  for(const q of rest){if(got.length>=n)break;got.push(q);}
+  return got.sort((a,b)=>a.n-b.n);
+}
+function cusDraw(){
+  const list=[];CH.forEach(c=>{const n=CUS.cnt[c[0]]||0;if(n)list.push(...pickPool(cusPool(c[0]),n));});
+  if(!list.length)return;
+  DRAFT=list.map(makeItem);DRAFT_F=cusOK;DRAFT_RE=cusDraw;DRAFT_NM="小テスト";draftPage();
+}
+function ratioDraw(N){
+  const list=drawRatio(N);if(!list.length)return;
+  DRAFT=list;DRAFT_F=null;DRAFT_RE=()=>ratioDraw(N);DRAFT_NM="傾向模試"+N+"問_";draftPage();
+}
+/* 先生用の問題一覧：カーソルを合わせると選択肢が出る。設問を押すと開いたままになる（タブレット・スマホ用） */
+const QOPEN=new Set();
+function optBox(it){return `<div class="op">${it.ord.map((d,n)=>`<div class="${isC(it.q,d)?"a":""}"><i>${isC(it.q,d)?"○":""}</i><span>${L[n]}．${plain(it.q.o[d][0])}</span></div>`).join("")}</div>`;}
+function qList(items,swap){return items.map((it,k)=>`<div class="ql${QOPEN.has(it.q.i)?" open":""}" data-i="${esc(it.q.i)}" onmouseenter="qSide(this)"><span class="c">問${k+1}・${CN[it.q.c]}</span><div class="t" onclick="qTog(this)"><span class="qt" role="button" tabindex="0" aria-expanded="${QOPEN.has(it.q.i)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">${plain(it.q.q)}</span>${optBox(it)}</div>${swap?`<button onclick="swapQ(${k})">入れ替え</button>`:""}</div>`).join("");}
+function qTog(el){const id=el.parentNode.dataset.i,on=!QOPEN.has(id);on?QOPEN.add(id):QOPEN.delete(id);el.parentNode.classList.toggle("open",on);el.querySelector(".qt").setAttribute("aria-expanded",on);}
+function qSide(el){const b=el.getBoundingClientRect(),c=$("ctrl").getBoundingClientRect(),end=c.height?Math.min(c.top,innerHeight):innerHeight;el.classList.toggle("up",end-b.bottom<190&&b.top>190);}
+function draftPage(){
+  head("先生用","新しいセット（未保存）","",0,true);
+  $("bd").innerHTML=`<p class="lead">抽選した${DRAFT.length}問です。気になる問題は「入れ替え」で、同じ分野の別の問題に替えられます。設問にカーソルを合わせると選択肢と正答（○）が見えます。設問を押すと開いたままになり、もう一度押すと閉じます。よければ名前を付けて保存してください。</p>${qList(DRAFT,true)}`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="${DRAFT_RE===cusDraw?"customPage()":"teacherPage()"}">${DRAFT_RE===cusDraw?"配分に戻る":"やめる"}</button><button class="btn sub" style="margin-left:auto" onclick="DRAFT_RE()">全部抽選し直す</button><button class="btn" style="margin-left:0" onclick="saveDraft()">名前を付けて保存</button>`;
+}
+function swapQ(k){
+  const cur=DRAFT[k].q,ids=new Set(DRAFT.map(it=>it.q.i)),gs=new Set(DRAFT.filter((it,j)=>j!==k&&it.q.c===cur.c&&it.q.g).map(it=>it.q.g));
+  const cand=BYCH[cur.c].filter(q=>(!!q.t)===(!!cur.t)&&!ids.has(q.i)&&!(q.g&&gs.has(q.g))&&(!DRAFT_F||DRAFT_F(q)));
+  if(!cand.length)return;
+  DRAFT[k]=makeItem(cand[Math.floor(Math.random()*cand.length)]);
+  if(QOPEN.delete(cur.i))QOPEN.add(DRAFT[k].q.i);
+  const y=window.scrollY;draftPage();window.scrollTo(0,y);
+}
+function saveDraft(){
+  const a=tSets(),name=(prompt("セットの名前を入れてください",DRAFT_NM+(a.length+1))||"").trim();
+  if(!name)return;
+  const e=encSet(DRAFT),dt=new Date();
+  a.push({name,ids:e.ids,o:e.o,d:dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate()});tSave(a);DRAFT=null;setPage(a.length-1);
+}
+function setPage(i){
+  S=null;
+  const a=tSets(),st=a[i];if(!st){teacherPage();return;}
+  const d=decSet(st.ids,st.o);
+  head("先生用",st.name,"",0,true);
+  $("bd").innerHTML=`<div class="sec">印刷する</div>
+    <div class="btns"><button class="btn" onclick="paperPage(${i},'q')">問題版を表示</button><button class="btn" onclick="paperPage(${i},'a')">解答解説版を表示</button></div>
+    <p class="note" style="margin:0 0 6px">表示した画面で［印刷する］を押すと、紙への印刷かPDF保存ができます。</p>
+    <div class="sec">学生に配る（配布用リンク）</div>
+    <div class="lnk"><input id="lnk" readonly value="${esc(setURL(st))}" onclick="this.select()"><button class="btn" style="margin:0" onclick="copyLink()">コピー</button></div>
+    <p class="note" style="margin:0 0 6px">このリンクを開くと、メニューの一番上にこのセットが表示され、同じ問題を同じ並びで解けます。リンクは、このファイルを公開した場所（Cloudflare Pages）で開いているときに使えます。</p>
+    <div class="sec">このセットの問題（${d.items.length}問）${d.lost?"　※"+d.lost+"問は問題が更新されたため欠けています":""}</div>${qList(d.items,false)}`;
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="teacherPage()">一覧へ</button><button class="btn sub" style="margin-left:auto" onclick="renameSet(${i})">名前を変える</button><button class="btn sub" style="margin-left:0" onclick="delSet(${i})">削除</button><button class="btn" style="margin-left:0" onclick="trySet(${i})">解いてみる</button>`;
+}
+function copyLink(){const el=$("lnk");el.select();try{if(navigator.clipboard)navigator.clipboard.writeText(el.value);else document.execCommand("copy");}catch(e){}}
+function renameSet(i){const a=tSets(),n=(prompt("新しい名前",a[i].name)||"").trim();if(n){a[i].name=n;tSave(a);setPage(i);}}
+function delSet(i){const a=tSets();if(confirm("「"+a[i].name+"」を削除します。配布済みのリンクはそのまま使えます。よろしいですか？")){a.splice(i,1);tSave(a);teacherPage();}}
+function trySet(i){const st=tSets()[i];startSetExam(decSet(st.ids,st.o).items,st.name);}
+/* 印刷用の表示。kind: q＝問題版／a＝解答解説版。選択肢の並びは配布リンク・画面と同じ */
+let PAPER_NAME="";
+let PAPER_ANS=false;  // 問題版の最後に解答欄を付けるか
+function paperPage(i,kind){
+  const st=tSets()[i],items=decSet(st.ids,st.o).items,n=items.length;
+  head("先生用",st.name+(kind==="q"?"｜問題版":"｜解答解説版"),"",0,true);
+  PAPER_NAME=st.name+(kind==="q"?"_問題版":"_解答解説版");
+  const ansL=it=>ansIdx(it).map(k=>L[k]).join("・"),hasTwo=items.some(it=>it.q.t),pq=q=>q.q.replace(/2つ選(べ|びなさい)[。．]?/,m=>"<u>"+m+"</u>");
+  let h=`<div class="paper"><h2>${esc(CONF.course)} ${esc(CONF.title)}　${esc(st.name)}${kind==="a"?"　解答・解説":""}</h2><div class="pins">${esc(CONF.credit)}</div>`;
+  const grid=fill=>{let g='<table class="ans">';for(let r=0;r<n;r+=13){const row=items.slice(r,r+13);g+='<tr class="h">'+row.map((_,k)=>`<td>問${r+k+1}</td>`).join("")+"</tr><tr>"+row.map(it=>`<td>${fill?ansL(it):""}</td>`).join("")+"</tr>";}return g+"</table>";};
+  if(kind==="q"){
+    h+=`<div class="pinfo"><span>氏名：＿＿＿＿＿＿＿＿＿＿＿＿</span><span>点数：＿＿＿ / ${n}</span></div><div class="pins">次の各問について、最も適切なものを1つ選び${hasTwo?"（「2つ選べ」とある問題は2つ選び）":""}、${PAPER_ANS?"記号（ア〜エ）を最後のページの解答欄に記入しなさい。":"記号（ア〜エ）を○で囲みなさい。"}</div>`;
+    items.forEach((it,k)=>{h+=`<div class="pq"><div class="pqt">問${k+1}　${pq(it.q)}${srcOf(it.q)?`　<small>（${srcOf(it.q)}${it.q.w?"・⚠ "+it.q.w:""}）</small>`:""}</div>${it.ord.map((d,j)=>`<div class="po">${L[j]}．${it.q.o[d][0]}</div>`).join("")}</div>`;});
+    if(PAPER_ANS)h+=`<div class="pq" id="pans"><div class="pins" style="font-weight:700;margin-bottom:4px">解答欄</div>${grid(false)}</div>`;
+  }else{
+    h+=`<div class="pins">正解一覧</div>${grid(true)}`;
+    items.forEach((it,k)=>{const q=it.q;h+=`<div class="pq"><div class="pqt">問${k+1}　${pq(q)}　<small>［${FN[q.c]}${srcOf(q)?"・"+srcOf(q):""}${q.w?"・⚠ "+q.w:""}］【正解】${ansL(it)}</small></div>${it.ord.map((d,j)=>`<div class="po ${isC(q,d)?"c":""}">${isC(q,d)?"○":"　"}${L[j]}．${q.o[d][0]}${q.o[d][1]?`<span class="pe">${q.o[d][1]}</span>`:""}</div>`).join("")}<div class="px">${q.x}</div></div>`;});
+  }
+  const tg=kind==="q"?`<label class="sw noprint"><input type="checkbox" id="pasw" ${PAPER_ANS?"checked":""} onchange="PAPER_ANS=this.checked;paperPage(${i},'q')">解答欄を最後に付ける（付けない場合は、問題の記号に直接○を付ける形式）</label>`:"";
+  $("bd").innerHTML=tg+h+"</div>";
+  $("ctrl").innerHTML=`<button class="btn sub" onclick="setPage(${i})">戻る</button><button class="btn sub" style="margin-left:auto" onclick="saveWord()">Wordで保存</button><button class="btn" style="margin-left:0" onclick="window.print()">印刷する（PDF）</button>`;
+}
+
+/* ===== Wordで保存（簡易版）=====
+   印刷用の表示を、Wordが開ける形式（HTMLを .doc として保存）で書き出す。Wordで開いて編集・.docx保存ができる */
+function wordHTML(){
+  /* Wordは入れ子のdivやクラス指定を正しく扱わないことがあるので、段落(p)＋直接の書式指定に組み直す */
+  const src=$("bd").querySelector(".paper"),P=(st,html)=>'<p style="margin-top:0pt;margin-bottom:0pt;'+st+'">'+html+"</p>";
+  const tbl=tb=>{const c=tb.cloneNode(true);c.removeAttribute("class");c.setAttribute("border","1");c.setAttribute("cellspacing","0");c.setAttribute("cellpadding","3");c.setAttribute("width","100%");c.setAttribute("style","border-collapse:collapse;width:100%");
+    c.querySelectorAll("tr").forEach(tr=>{const hd=tr.classList.contains("h");tr.removeAttribute("class");tr.querySelectorAll("td").forEach(td=>{td.setAttribute("align","center");td.setAttribute("style","border:1px solid #666666;font-size:9.5pt;height:16pt"+(hd?";background:#eeeeee;font-weight:bold":""));if(hd)td.setAttribute("bgcolor","#eeeeee");if(!td.innerHTML)td.innerHTML="&nbsp;";});});
+    return c.outerHTML+P("font-size:4pt","&nbsp;");};
+  const out=[];
+  const walk=el=>{[...el.children].forEach(e=>{
+    if(e.tagName==="H2")out.push('<h2 style="font-size:14pt;margin:0 0 6pt 0">'+e.innerHTML+"</h2>");
+    else if(e.tagName==="TABLE")out.push(tbl(e));
+    else if(e.classList.contains("pinfo"))out.push(P("text-align:right;margin-bottom:6pt",[...e.children].map(c=>c.innerHTML).join("　　　")));
+    else if(e.classList.contains("pins"))out.push(P("margin-bottom:6pt"+(e.style.fontWeight?";font-weight:bold":""),e.innerHTML));
+    else if(e.classList.contains("pqt")){const c=e.cloneNode(true);c.querySelectorAll("small").forEach(s=>{const sp=document.createElement("span");sp.setAttribute("style","font-weight:normal;font-size:9.5pt");sp.innerHTML=s.innerHTML;s.replaceWith(sp);});out.push(P("margin-top:10pt;font-weight:bold",c.innerHTML));}
+    else if(e.classList.contains("po")){const c=e.cloneNode(true),pe=c.querySelector(".pe"),ex=pe?pe.innerHTML:"";if(pe)pe.remove();
+      out.push(P("margin-left:14pt"+(e.classList.contains("c")?";font-weight:bold":""),c.innerHTML));if(ex)out.push(P("margin-left:30pt;font-size:9.5pt",ex));}
+    else if(e.classList.contains("px"))out.push(P("margin-top:3pt;margin-left:14pt;font-size:9.5pt;border-left:2.25pt solid #999999;padding-left:6pt","【解説】"+e.innerHTML));
+    else if(e.classList.contains("pq"))walk(e);
+  });};
+  walk(src);
+  return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>"+esc(PAPER_NAME)+"</title>"+
+   "<!"+"--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--"+">"+
+   "<style>@page{size:21.0cm 29.7cm;margin:1.5cm 1.4cm}body{font-family:'游明朝','Yu Mincho','ＭＳ 明朝',serif;font-size:10.5pt;line-height:1.5}p{margin-top:0pt;margin-bottom:0pt}</style></head><body>"+out.join("\n")+"</body></html>";
+}
+function saveWord(){
+  const blob=new Blob(["﻿",wordHTML()],{type:"application/msword"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=(PAPER_NAME.replace(/[\\/:*?"<>|]/g,"_")||"moshi-set")+".doc";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+if(typeof document!=="undefined")home();
+</script>
+</body>
+</html>
