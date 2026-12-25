@@ -171,7 +171,7 @@ const CONF={
   title:"国家試験対策 模試",                   // ヘッダーの大きい文字・印刷の題名
   key:"byouri_kokushi_moshi_v1",           // 記録の保存キー。科目ごとに必ず変える
   pass:0.6,                                   // 合格ライン（0.6＝60%）
-  version:"2026-12-24 第1版",
+  version:"2026-12-25 第2版",
   credit:"問題は柔道整復師国家試験（厚生労働省）より。解説は作成者によるもの"
 };
 /* 分野：[番号（byouri-kokushi-questions.js の c）, 短い名前, 正式な名前]
@@ -213,7 +213,7 @@ if(typeof document!=="undefined")document.title=CONF.title+"｜"+CONF.course;
 const CN=Object.fromEntries(CH.map(c=>[c[0],c[1]]));
 const FN=Object.fromEntries(CH.map(c=>[c[0],c[2]]));
 const PASS=CONF.pass,KEY=CONF.key,PCT=Math.round(PASS*100);
-const L=["ア","イ","ウ","エ"];
+const L=["1","2","3","4"];
 const BYCH={};DATA.forEach((q,n)=>{q.n=n;(BYCH[q.c]=BYCH[q.c]||[]).push(q);});
 /* 2つ選べ：t=1 の問題は、DATA の選択肢 0 と 1 が正答 */
 const TWOCH={};DATA.forEach(q=>{if(q.t)(TWOCH[q.c]=TWOCH[q.c]||[]).push(q);});
@@ -814,14 +814,14 @@ function paperPage(i,kind){
   let h=`<div class="paper"><h2>${esc(CONF.course)} ${esc(CONF.title)}　${esc(st.name)}${kind==="a"?"　解答・解説":""}</h2><div class="pins">${esc(CONF.credit)}</div>`;
   const grid=fill=>{let g='<table class="ans">';for(let r=0;r<n;r+=13){const row=items.slice(r,r+13);g+='<tr class="h">'+row.map((_,k)=>`<td>問${r+k+1}</td>`).join("")+"</tr><tr>"+row.map(it=>`<td>${fill?ansL(it):""}</td>`).join("")+"</tr>";}return g+"</table>";};
   if(kind==="q"){
-    h+=`<div class="pinfo"><span>氏名：＿＿＿＿＿＿＿＿＿＿＿＿</span><span>点数：＿＿＿ / ${n}</span></div><div class="pins">次の各問について、最も適切なものを1つ選び${hasTwo?"（「2つ選べ」とある問題は2つ選び）":""}、${PAPER_ANS?"記号（ア〜エ）を最後のページの解答欄に記入しなさい。":"記号（ア〜エ）を○で囲みなさい。"}</div>`;
+    h+=`<div class="pinfo"><span>氏名：＿＿＿＿＿＿＿＿＿＿＿＿</span><span>点数：＿＿＿ / ${n}</span></div><div class="pins">次の各問について、最も適切な選択肢を1つ${PAPER_ANS?"選び"+(hasTwo?"（「2つ選べ」とある問題は2つ選び）":"")+"、番号（1〜4）を最後のページの解答欄に記入しなさい。":"選びなさい"+(hasTwo?"（「2つ選べ」とある問題は2つ選びなさい）":"")+"。"}</div>`;
     items.forEach((it,k)=>{h+=`<div class="pq"><div class="pqt">問${k+1}　${pq(it.q)}${srcOf(it.q)?`　<small>（${srcOf(it.q)}${it.q.w?"・⚠ "+it.q.w:""}）</small>`:""}</div>${it.ord.map((d,j)=>`<div class="po">${L[j]}．${it.q.o[d][0]}</div>`).join("")}</div>`;});
     if(PAPER_ANS)h+=`<div class="pq" id="pans"><div class="pins" style="font-weight:700;margin-bottom:4px">解答欄</div>${grid(false)}</div>`;
   }else{
     h+=`<div class="pins">正解一覧</div>${grid(true)}`;
     items.forEach((it,k)=>{const q=it.q;h+=`<div class="pq"><div class="pqt">問${k+1}　${pq(q)}　<small>［${FN[q.c]}${srcOf(q)?"・"+srcOf(q):""}${q.w?"・⚠ "+q.w:""}］【正解】${ansL(it)}</small></div>${it.ord.map((d,j)=>`<div class="po ${isC(q,d)?"c":""}">${isC(q,d)?"○":"　"}${L[j]}．${q.o[d][0]}${q.o[d][1]?`<span class="pe">${q.o[d][1]}</span>`:""}</div>`).join("")}<div class="px">${q.x}</div></div>`;});
   }
-  const tg=kind==="q"?`<label class="sw noprint"><input type="checkbox" id="pasw" ${PAPER_ANS?"checked":""} onchange="PAPER_ANS=this.checked;paperPage(${i},'q')">解答欄を最後に付ける（付けない場合は、問題の記号に直接○を付ける形式）</label>`:"";
+  const tg=kind==="q"?`<label class="sw noprint"><input type="checkbox" id="pasw" ${PAPER_ANS?"checked":""} onchange="PAPER_ANS=this.checked;paperPage(${i},'q')">解答欄を最後に付ける（マークシートを使うときは付けない）</label>`:"";
   $("bd").innerHTML=tg+h+"</div>";
   $("ctrl").innerHTML=`<button class="btn sub" onclick="setPage(${i})">戻る</button><button class="btn sub" style="margin-left:auto" onclick="saveWord()">Wordで保存</button><button class="btn" style="margin-left:0" onclick="window.print()">印刷する（PDF）</button>`;
 }
